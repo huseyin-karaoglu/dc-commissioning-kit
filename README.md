@@ -3,7 +3,7 @@
 Devreye alma ve kritik tesis operasyonunda **kanıt üreten** küçük araç seti: ITP üretir, MOP/SOP
 metnini denetler, kabul kanıt sicilini çıkarır. Bağımlılık yok, Python 3.10+.
 
-> Kurul notu: bu araç, "cx-pack + runbook-lint" fikrinin tek CLI'da birleşmiş hâlidir.
+> Kapsam: bu araç, "cx-pack + runbook-lint" fikrinin tek CLI'da birleşmiş hâlidir.
 > Kural: **kanıt alanı olmayan test kalemi yayımlanmaz.**
 
 ## Ne yapar
@@ -63,4 +63,4 @@ python3 -m unittest discover -s tests -t . -v   # 7 test
 
 ## Lisans
 
-MIT. Yazan: **Hüseyin Karaoğlu** — 20+ yıl IT/ICT altyapı, veri merkezi, test ve devreye alma.
+MIT. Yazan: **Hüseyin Karaoğlu** — Kritik Altyapı ve Veri Merkezi Yöneticisi · 20+ yıl BT altyapı; 2018'den beri test ve devreye alma.
