@@ -117,11 +117,20 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.cmd == "lint":
         p = Path(a.file)
-        findings = lint(p.read_text(encoding="utf-8"))
+        try:
+            text = p.read_text(encoding="utf-8")
+        except OSError as exc:
+            print(f"hata: {exc}", file=sys.stderr)
+            return 2
+        findings = lint(text)
         print(render(findings, str(p)))
         return 1 if any(f.severity == "high" for f in findings) else 0
 
-    project = _load(Path(a.project))
+    try:
+        project = _load(Path(a.project))
+    except (OSError, ValueError) as exc:
+        print(f"hata: {exc}", file=sys.stderr)
+        return 2
     try:
         if a.cmd == "itp":
             md, html_path = write_itp(project, a.out)

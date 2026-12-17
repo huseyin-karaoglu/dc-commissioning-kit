@@ -11,6 +11,8 @@ import re
 
 def _scalar(raw: str):
     s = raw.strip()
+    if s and s[0] not in ("'", '"') and " #" in s:
+        s = s.split(" #", 1)[0].rstrip()
     if s == "":
         return None
     if (s.startswith('"') and s.endswith('"')) or (s.startswith("'") and s.endswith("'")):
@@ -82,7 +84,7 @@ def loads(text: str) -> dict:
                 break
             item = txt[2:].strip()
             pos += 1
-            if ":" in item and not item.startswith('"'):
+            if ":" in item and "://" not in item and re.fullmatch(r"[A-Za-z0-9_.-]+", item.partition(":")[0].strip()):
                 key, _, rest = item.partition(":")
                 rec = {key.strip(): _scalar(rest.strip()) if rest.strip() else None}
                 while pos < len(lines) and lines[pos][0] > indent:

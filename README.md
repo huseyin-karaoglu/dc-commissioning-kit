@@ -50,6 +50,8 @@ disciplines:
 | adim-sahibi | yüksek | Adımların en az %80'inde sorumlu (`@rol`, `Sorumlu:`) |
 | durma-noktasi | orta | Durma/checkpoint tanımı |
 | bosluk | yüksek | TBD / TODO / ??? kalıntısı |
+| adim | yüksek | Adım bölümü var mı, en az bir adım |
+| adim-uzunlugu | orta | Tek adım 400 karakteri aşıyor mu |
 
 ## Sınırlar
 

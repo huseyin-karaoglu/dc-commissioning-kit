@@ -8,6 +8,14 @@ from pathlib import Path
 POINTS = {"hold": "HOLD", "witness": "WITNESS", "review": "REVIEW"}
 
 
+def _point(raw) -> str:
+    """Bilinmeyen point değeri sessizce WITNESS'a düşmesin (yazım hatası HOLD'u gizler)."""
+    key = str(raw or "witness").strip().lower()
+    if key not in POINTS:
+        raise ValueError(f"geçersiz point: {raw!r} (geçerli: {', '.join(sorted(POINTS))})")
+    return POINTS[key]
+
+
 def _items(project: dict) -> list[dict]:
     rows = []
     for d in project.get("disciplines") or []:
@@ -19,7 +27,7 @@ def _items(project: dict) -> list[dict]:
                 "activity": str(it.get("activity") or ""),
                 "method": str(it.get("method") or "görsel"),
                 "acceptance": str(it.get("acceptance") or ""),
-                "point": POINTS.get(str(it.get("point") or "witness").lower(), "WITNESS"),
+                "point": _point(it.get("point")),
                 "evidence": str(it.get("evidence") or "test formu"),
             })
     if not rows:
