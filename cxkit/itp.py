@@ -84,7 +84,7 @@ footer{{margin-top:14px;color:#666;font-size:10px}}
 <p class="meta">{esc(str(project.get('client','')))} · {esc(str(project.get('contractor','')))} ·
 Rev {esc(str(project.get('revision','')))} · {esc(str(project.get('date','')))} · {len(rows)} kalem</p>
 {''.join(body)}
-<footer>cx-kit ile üretildi · {ts} · Bu şablon proje şartnamesine göre uyarlanır.</footer>
+<footer>dc-commissioning-kit ile üretildi · {ts} · Bu şablon proje şartnamesine göre uyarlanır.</footer>
 </body></html>"""
 
 

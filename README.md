@@ -1,4 +1,4 @@
-# cx-kit
+# dc-commissioning-kit
 
 Devreye alma ve kritik tesis operasyonunda **kanıt üreten** küçük araç seti: ITP üretir, MOP/SOP
 metnini denetler, kabul kanıt sicilini çıkarır. Bağımlılık yok, Python 3.10+.

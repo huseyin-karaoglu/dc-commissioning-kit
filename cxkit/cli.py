@@ -1,4 +1,4 @@
-"""cx-kit komut satırı: ITP üret, MOP denetle, kanıt sicili çıkar."""
+"""dc-commissioning-kit komut satırı: ITP üret, MOP denetle, kanıt sicili çıkar."""
 from __future__ import annotations
 
 import argparse
